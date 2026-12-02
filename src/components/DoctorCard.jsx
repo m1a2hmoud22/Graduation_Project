@@ -1,27 +1,29 @@
 import { Link } from 'react-router-dom'
-import { Badge, idOf, money } from './ui'
+import { ArrowRight, GraduationCap, MapPin } from 'lucide-react'
+import { Avatar, Badge, idOf, money } from './ui'
 
 export const placeLine = (d) => [d.clinicAddress?.area, d.clinicAddress?.governorate].filter(Boolean).join(', ')
 
 export default function DoctorCard({ doctor: d }) {
   return (
-    <Link to={`/doctors/${idOf(d)}`} className="block bg-white rounded-2xl p-5 shadow-lg shadow-brand-navy/5 hover:shadow-xl transition">
-      <div className="flex items-center gap-3 mb-3">
-        {d.image
-          ? <img src={d.image} alt="" className="h-12 w-12 rounded-full object-cover bg-brand-from" />
-          : <div className="h-12 w-12 rounded-full bg-brand-from text-brand-navy grid place-items-center font-bold">{(d.name || '?')[0]}</div>}
+    <Link to={`/doctors/${idOf(d)}`} className="group flex flex-col rounded-2xl border border-line bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand-blue/40">
+      <div className="flex items-center gap-4">
+        <Avatar src={d.image} name={d.name} />
         <div className="min-w-0">
-          <div className="font-bold text-brand-navy truncate">{d.name}</div>
-          <div className="text-sm text-brand-cyan">{d.speciality || 'General'}</div>
+          <div className="truncate font-display text-base font-bold text-brand-navy">{d.name}</div>
+          <div className="truncate text-sm font-medium text-brand-cyan">{d.speciality || 'General'}</div>
         </div>
       </div>
-      <div className="text-sm text-ink-soft space-y-1">
-        {d.degree && <div>{d.degree}</div>}
-        {placeLine(d) && <div>{placeLine(d)}</div>}
-        <div className="flex items-center justify-between pt-2">
-          <span className="font-semibold text-ink">{money(d.fees)}</span>
+      <div className="mt-4 flex flex-1 flex-col gap-2 text-sm text-ink-soft">
+        {d.degree && <div className="flex items-start gap-2"><GraduationCap className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /><span>{d.degree}</span></div>}
+        {placeLine(d) && <div className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /><span>{placeLine(d)}</span></div>}
+      </div>
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+        <span className="text-sm font-semibold text-ink">{money(d.fees)}</span>
+        <span className="flex items-center gap-2">
           {d.available !== undefined && <Badge tone={d.available ? 'green' : 'gray'}>{d.available ? 'Available' : 'Unavailable'}</Badge>}
-        </div>
+          <ArrowRight className="h-4 w-4 text-ink-soft transition group-hover:translate-x-0.5 group-hover:text-brand-blue" aria-hidden="true" />
+        </span>
       </div>
     </Link>
   )

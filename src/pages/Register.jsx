@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthShell from '../components/AuthShell'
 import RoleTabs from '../components/RoleTabs'
+import { Check } from 'lucide-react'
 import Field from '../components/Field'
+import { Alert } from '../components/ui'
 import { signup } from '../lib/api'
 import { useAuth, homeFor } from '../lib/auth'
 
@@ -37,7 +39,10 @@ export default function Register() {
   if (pending) return (
     <AuthShell title="Request received" subtitle="Your doctor account is pending approval by an admin. You can log in right away, but your profile stays hidden from patients until it is approved."
       footer={<Link to="/login" className="font-semibold text-brand-blue">Back to log in</Link>}>
-      <div className="grid place-items-center py-4"><div className="h-14 w-14 rounded-full bg-brand-cyan/15 text-brand-cyan grid place-items-center text-2xl">✓</div></div>
+      <div className="flex items-center gap-3 rounded-xl border border-line bg-brand-from p-4">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-blue/10 text-brand-blue"><Check className="h-5 w-5" aria-hidden="true" /></span>
+        <span className="text-sm font-medium text-ink">Awaiting admin approval</span>
+      </div>
     </AuthShell>
   )
 
@@ -46,13 +51,13 @@ export default function Register() {
       footer={<>Already have an account? <Link to="/login" className="font-semibold text-brand-blue">Log in</Link></>}>
       <RoleTabs role={role} onChange={setRole} />
       <form onSubmit={submit} noValidate>
-        {serverError && <div className="mb-4 rounded-xl bg-red-50 border border-danger/30 text-danger text-sm px-3.5 py-2.5">{serverError}</div>}
+        <Alert>{serverError}</Alert>
         <Field label="Full name" placeholder="Your full name" value={form.name} onChange={set('name')} error={errors.name} autoComplete="name" />
         <Field label="Email" type="email" placeholder="you@example.com" value={form.email} onChange={set('email')} error={errors.email} autoComplete="email" />
         <Field label="Password" type="password" placeholder="At least 8 characters" value={form.password} onChange={set('password')} error={errors.password} autoComplete="new-password" />
         <Field label="Confirm password" type="password" placeholder="Repeat your password" value={form.passwordConfirm} onChange={set('passwordConfirm')} error={errors.passwordConfirm} autoComplete="new-password" />
         {role === 'doctor' && <p className="text-xs text-ink-soft mb-4">Doctor accounts need admin approval before you can log in.</p>}
-        <button disabled={loading} className="w-full rounded-xl bg-brand-navy text-white font-semibold py-3 hover:bg-brand-navy/90 disabled:opacity-60 transition">
+        <button disabled={loading} className="h-11 w-full rounded-lg bg-brand-navy font-semibold text-white transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-60">
           {loading ? 'Creating account…' : 'Create account'}
         </button>
       </form>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import PatientForm from '../../components/PatientForm'
-import { Alert, Card, Spinner } from '../../components/ui'
+import { Alert, BackLink, Card, Spinner } from '../../components/ui'
 import { getPatient, updatePatient } from '../../lib/api'
 import useFetch from '../../lib/useFetch'
 
@@ -19,7 +19,7 @@ export default function AdminPatientEdit() {
   }
   return (
     <div className="max-w-3xl mx-auto space-y-4">
-      <Link to="/admin/patients" className="text-sm font-semibold text-brand-blue">← Patients</Link>
+      <div><BackLink to="/admin/patients">Patients</BackLink></div>
       <Alert>{error}</Alert>
       {loading && !patient && <Spinner />}
       {patient && <Card title={`Edit ${patient.name}`}><PatientForm patient={patient} onSave={save} {...state} /></Card>}

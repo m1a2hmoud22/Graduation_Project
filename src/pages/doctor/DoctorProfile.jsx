@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import DoctorForm from '../../components/DoctorForm'
-import { Alert, Badge, Card, ConfirmButton, Spinner } from '../../components/ui'
+import { Alert, Badge, Card, ConfirmButton, PageHeader, Spinner } from '../../components/ui'
 import { deleteMyDoctor, getMyDoctor, updateMyDoctor } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
 import useFetch from '../../lib/useFetch'
@@ -30,15 +30,14 @@ export default function DoctorProfile() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
-      <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-bold text-brand-navy">My doctor profile</h1>
+      <PageHeader title="My doctor profile">
         {me?.approvalStatus && <Badge tone={me.approvalStatus === 'approved' ? 'green' : 'amber'}>{me.approvalStatus}</Badge>}
-      </div>
+      </PageHeader>
       <Alert>{error}</Alert>
       {loading && <Spinner />}
       {me && <Card title="Profile, clinic and schedule"><DoctorForm doctor={me} onSave={save} {...state} /></Card>}
-      <Card title="Deactivate account">
-        <p className="text-sm text-ink-soft mb-3">Your profile is hidden from patients and you will be logged out.</p>
+      <Card title="Deactivate account" className="border-danger/25">
+        <p className="text-sm text-ink-soft mb-4">Your profile is hidden from patients and you will be logged out.</p>
         <Alert>{delError}</Alert>
         <ConfirmButton onConfirm={remove} confirmText="Deactivate your account?">Deactivate my account</ConfirmButton>
       </Card>

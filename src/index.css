@@ -1,4 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply font-sans text-ink antialiased; }
+
+@layer base {
+  html { @apply bg-brand-from; }
+  body { @apply font-sans text-ink antialiased leading-relaxed; }
+  h1, h2, h3, legend { @apply font-display tracking-tight; }
+  a, button { @apply outline-none; }
+  a:focus-visible, button:focus-visible { @apply ring-2 ring-brand-blue/50 ring-offset-2 ring-offset-white; }
+  ::selection { @apply bg-brand-blue/20; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

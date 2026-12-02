@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import PatientForm from '../../components/PatientForm'
-import { Alert, Card, ConfirmButton, Spinner } from '../../components/ui'
+import { Alert, Card, ConfirmButton, PageHeader, Spinner } from '../../components/ui'
 import { deleteMyPatient, getMyPatient, updateMyPatient } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
 import useFetch from '../../lib/useFetch'
@@ -29,14 +29,14 @@ export default function PatientProfile() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
-      <h1 className="text-2xl font-bold text-brand-navy">My profile</h1>
+      <PageHeader title="My profile" description="Keep your contact and health details up to date." />
       <Alert>{error}</Alert>
       {loading && <Spinner />}
       {data?.data?.user && <Card title="Personal and health details">
         <PatientForm patient={data.data.user} onSave={save} {...state} />
       </Card>}
-      <Card title="Deactivate account">
-        <p className="text-sm text-ink-soft mb-3">Your account is deactivated (not erased) and you will be logged out.</p>
+      <Card title="Deactivate account" className="border-danger/25">
+        <p className="text-sm text-ink-soft mb-4">Your account is deactivated (not erased) and you will be logged out.</p>
         <Alert>{delError}</Alert>
         <ConfirmButton onConfirm={remove} confirmText="Deactivate your account?">Deactivate my account</ConfirmButton>
       </Card>

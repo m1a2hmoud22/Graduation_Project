@@ -30,7 +30,7 @@ export default function Password() {
         <Input label="Current password" type="password" value={f.passwordCurrent} onChange={set('passwordCurrent')} autoComplete="current-password" required />
         <Input label="New password" type="password" value={f.password} onChange={set('password')} autoComplete="new-password" required />
         <Input label="Confirm new password" type="password" value={f.passwordConfirm} onChange={set('passwordConfirm')} autoComplete="new-password" required />
-        <Button type="submit" loading={state.loading}>Update password</Button>
+        <Button type="submit" loading={state.loading} className="w-full">Update password</Button>
       </form>
     </Card>
   )

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Alert, Badge, Button, Card, ConfirmButton, Pagination, Spinner, idOf, pick } from '../../components/ui'
+import { Users } from 'lucide-react'
+import { Alert, Avatar, Badge, Button, Card, ConfirmButton, EmptyState, PageHeader, Pagination, Spinner, buttonCls, idOf, pick } from '../../components/ui'
 import { deletePatient, listPatients, togglePatientActive } from '../../lib/api'
 import useFetch from '../../lib/useFetch'
 
@@ -16,23 +17,23 @@ export default function AdminPatients() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-brand-navy">Patients</h1>
+      <PageHeader title="Patients" description="Manage patient accounts and their status." />
       <Alert>{error || actionError}</Alert>
-      <Card>
-        {loading ? <Spinner /> : patients.length === 0 ? <p className="text-center text-ink-soft py-6">No patients found.</p> : (
+      <Card className="!p-0 overflow-hidden">
+        {loading ? <Spinner /> : patients.length === 0 ? <EmptyState icon={Users}>No patients found.</EmptyState> : (
           <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
             <table className="w-full min-w-[760px] text-sm">
-              <thead><tr className="text-left text-ink-soft border-b border-slate-200">
-                <th className="py-2 pr-3">Name</th><th className="pr-3">Email</th><th className="pr-3">Status</th><th className="whitespace-nowrap text-right">Actions</th></tr></thead>
+              <thead><tr className="text-left text-xs font-semibold uppercase tracking-wide text-ink-soft bg-brand-from border-b border-line">
+                <th className="py-3 pl-5 pr-3 font-semibold">Name</th><th className="pr-3 font-semibold">Email</th><th className="pr-3 font-semibold">Status</th><th className="whitespace-nowrap pr-5 text-right font-semibold">Actions</th></tr></thead>
               <tbody>{patients.map((p) => (
-                <tr key={idOf(p)} className="border-b border-slate-100 align-middle">
-                  <td className="py-3 pr-3 font-medium">{p.name}</td>
+                <tr key={idOf(p)} className="border-b border-line last:border-0 align-middle transition hover:bg-brand-from/60">
+                  <td className="py-3.5 pl-5 pr-3"><div className="flex items-center gap-3"><Avatar name={p.name} size="sm" /><span className="font-semibold text-ink">{p.name}</span></div></td>
                   <td className="pr-3 text-ink-soft">{p.email}</td>
                   <td className="pr-3"><Badge tone={p.isActive === false ? 'red' : 'green'}>{p.isActive === false ? 'Inactive' : 'Active'}</Badge></td>
-                  <td className="whitespace-nowrap text-right"><div className="inline-flex flex-nowrap gap-2 justify-end">
-                    <Button variant="secondary" onClick={run(() => togglePatientActive(idOf(p)))}>{p.isActive === false ? 'Activate' : 'Deactivate'}</Button>
-                    <Link to={`/admin/patients/${idOf(p)}`} state={{ patient: p }} className="rounded-xl px-4 py-2 text-sm font-semibold border border-slate-300 hover:bg-slate-50">Edit</Link>
-                    <ConfirmButton onConfirm={run(() => deletePatient(idOf(p)))} confirmText="Delete forever?">Delete</ConfirmButton>
+                  <td className="whitespace-nowrap pr-5 text-right"><div className="inline-flex flex-nowrap items-center gap-2 justify-end">
+                    <Button size="sm" variant="secondary" onClick={run(() => togglePatientActive(idOf(p)))}>{p.isActive === false ? 'Activate' : 'Deactivate'}</Button>
+                    <Link to={`/admin/patients/${idOf(p)}`} state={{ patient: p }} className={buttonCls('ghost', 'sm')}>Edit</Link>
+                    <ConfirmButton size="sm" onConfirm={run(() => deletePatient(idOf(p)))} confirmText="Delete forever?">Delete</ConfirmButton>
                   </div></td>
                 </tr>))}</tbody>
             </table>
