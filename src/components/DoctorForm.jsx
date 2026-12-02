@@ -47,19 +47,19 @@ export default function DoctorForm({ doctor, onSave, saving, error, success, adm
       {admin && <Select label="Approval status" value={f.approvalStatus} onChange={set('approvalStatus')}
         options={[['pending', 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected']]} />}
 
-      <fieldset className="sm:col-span-2 border border-slate-200 rounded-xl p-4 grid gap-3 sm:grid-cols-3">
-        <legend className="px-2 text-sm font-semibold text-brand-navy">Clinic address</legend>
+      <fieldset className="sm:col-span-2 border border-line bg-brand-from/60 rounded-xl p-4 grid gap-3 sm:grid-cols-3">
+        <legend className="px-2 text-sm font-bold text-brand-navy">Clinic address</legend>
         <Input label="Governorate" value={f.governorate} onChange={set('governorate')} />
         <Input label="Area" value={f.area} onChange={set('area')} />
         <Input label="Street details" value={f.streetDetails} onChange={set('streetDetails')} />
       </fieldset>
 
-      <fieldset className="sm:col-span-2 border border-slate-200 rounded-xl p-4">
-        <legend className="px-2 text-sm font-semibold text-brand-navy">Working schedule</legend>
-        <div className="flex flex-wrap gap-2 mb-3">
+      <fieldset className="sm:col-span-2 border border-line bg-brand-from/60 rounded-xl p-4">
+        <legend className="px-2 text-sm font-bold text-brand-navy">Working schedule</legend>
+        <div className="flex flex-wrap gap-2 mb-4">
           {DAYS.map((d) => (
             <button type="button" key={d} onClick={() => toggleDay(d)} aria-pressed={f.workingDays.includes(d)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold border ${f.workingDays.includes(d) ? 'bg-brand-navy text-white border-brand-navy' : 'border-slate-300 text-ink-soft'}`}>{d}</button>
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${f.workingDays.includes(d) ? 'bg-brand-blue text-white border-brand-blue' : 'bg-white border-line text-ink-soft hover:border-brand-blue/50 hover:text-brand-navy'}`}>{d}</button>
           ))}
         </div>
         <div className="grid gap-3 sm:grid-cols-3">

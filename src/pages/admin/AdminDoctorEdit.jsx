@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import DoctorForm from '../../components/DoctorForm'
-import { Alert, Card } from '../../components/ui'
+import { Alert, BackLink, Card } from '../../components/ui'
 import { updateDoctor } from '../../lib/api'
 
 // The row from the admin list is passed through router state (public GET /doctors/:id may hide pending doctors).
@@ -18,7 +18,7 @@ export default function AdminDoctorEdit() {
   }
   return (
     <div className="max-w-3xl mx-auto space-y-4">
-      <Link to="/admin/doctors" className="text-sm font-semibold text-brand-blue">← Doctors</Link>
+      <div><BackLink to="/admin/doctors">Doctors</BackLink></div>
       {doctor
         ? <Card title={`Edit ${doctor.name}`}><DoctorForm admin doctor={doctor} onSave={save} {...state} /></Card>
         : <Alert>Open this page from the doctors list so the doctor's data is loaded.</Alert>}

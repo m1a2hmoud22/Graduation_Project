@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import DoctorCard from '../components/DoctorCard'
 import DoctorFilters, { buildDoctorQuery, emptyFilters } from '../components/DoctorFilters'
-import { Alert, Pagination, Spinner, idOf, pick } from '../components/ui'
+import { SearchX } from 'lucide-react'
+import { Alert, Card, EmptyState, PageHeader, Pagination, Spinner, idOf, pick } from '../components/ui'
 import { listDoctors } from '../lib/api'
 import useFetch from '../lib/useFetch'
 
@@ -13,15 +14,15 @@ export default function DoctorsList() {
   const { data, error, loading } = useFetch(() => listDoctors(buildDoctorQuery(filters, page, LIMIT)), [filters, page])
   const doctors = pick(data, 'doctors', 'doctor')
   return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-brand-navy">Find a doctor</h1>
-      <div className="bg-white rounded-2xl p-5 shadow-lg shadow-brand-navy/5">
+    <div className="space-y-6">
+      <PageHeader title="Find a doctor" description="Search by speciality, location, fees and experience." />
+      <Card>
         <DoctorFilters initial={filters} onApply={(f) => { setPage(1); setFilters(f) }} />
-      </div>
+      </Card>
       <Alert>{error}</Alert>
       {loading ? <Spinner /> : doctors.length === 0 && !error
-        ? <p className="text-center text-ink-soft py-10">No doctors match these filters.</p>
-        : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{doctors.map((d) => <DoctorCard key={idOf(d)} doctor={d} />)}</div>}
+        ? <EmptyState icon={SearchX}>No doctors match these filters.</EmptyState>
+        : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{doctors.map((d) => <DoctorCard key={idOf(d)} doctor={d} />)}</div>}
       <Pagination page={page} onPage={setPage} hasNext={doctors.length === LIMIT} />
     </div>
   )

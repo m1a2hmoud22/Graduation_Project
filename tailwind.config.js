@@ -5,17 +5,24 @@ export default {
     extend: {
       colors: {
         brand: {
-          navy: '#092759',   // buttons, headings
-          blue: '#1D4ED8',   // links, focus ring
-          cyan: '#0891B2',   // accents
-          from: '#EDF6FD',   // background gradient start
-          to: '#CEDFF9',     // background gradient end
+          navy: '#0B3C49',   // buttons, headings (deep petrol)
+          blue: '#0B7480',   // links, focus ring (clinical teal)
+          cyan: '#0B7480',   // accents
+          from: '#F3F7F8',   // page background / soft surfaces
+          to: '#E1ECEE',     // hover state of soft surfaces
         },
-        ink: { DEFAULT: '#0F172A', soft: '#64748B' },
-        danger: '#DC2626',
-        success: '#16A34A',
+        ink: { DEFAULT: '#12262D', soft: '#566B74' },
+        line: '#DCE6E9',
+        danger: '#C62828',
+        success: '#15803D',
       },
-      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(11, 60, 73, 0.04), 0 10px 24px -14px rgba(11, 60, 73, 0.18)',
+      },
     },
   },
   plugins: [],

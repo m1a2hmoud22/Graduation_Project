@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Alert, Button, Card, Input, Spinner, dateOnly } from '../components/ui'
+import { Search } from 'lucide-react'
+import { Alert, Button, Card, DataRow, Input, PageHeader, Spinner, dateOnly } from '../components/ui'
 import { getPatient } from '../lib/api'
 
 // Doctors can look up a patient by ID (GET /patients/:id).
@@ -17,17 +18,16 @@ export default function PatientView() {
     ['Blood type', p.bloodType], ['Allergies', p.allergies?.join(', ')], ['Chronic diseases', p.chronicDiseases?.join(', ')]]
   return (
     <div className="max-w-xl mx-auto space-y-5">
-      <h1 className="text-2xl font-bold text-brand-navy">Patient lookup</h1>
+      <PageHeader title="Patient lookup" description="Open a patient record using their ID." />
       <Card>
         <form onSubmit={find} className="flex gap-3 items-end">
           <Input className="flex-1" label="Patient ID" value={id} onChange={(e) => setId(e.target.value)} required />
-          <Button type="submit">Find</Button>
+          <Button type="submit"><Search className="h-4 w-4" aria-hidden="true" />Find</Button>
         </form>
       </Card>
       <Alert>{state.error}</Alert>
       {state.loading && <Spinner />}
-      {p && <Card title="Patient">{rows.map(([k, v]) => v ? (
-        <div key={k} className="flex justify-between py-2 border-b border-slate-100 text-sm"><span className="text-ink-soft">{k}</span><span className="font-medium">{v}</span></div>) : null)}</Card>}
+      {p && <Card title="Patient"><dl>{rows.map(([k, v]) => <DataRow key={k} k={k} v={v} />)}</dl></Card>}
     </div>
   )
 }
